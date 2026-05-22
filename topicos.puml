@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Viajante
+actor Guia
+actor Administrador
+
+actor "OpenTripMap\n<<System>>" as api_trip
+actor "OpenWeather\n<<System>>" as api_weather
+
+rectangle "Sistema TravelPlanner" {
+  usecase "Gerenciar Roteiros" as UC_Rot
+  usecase "Buscar Hospedagens" as UC_Hosp
+  usecase "Realizar Reserva" as UC_Res
+  usecase "Consultar Pontos Turísticos" as UC_Tur
+  usecase "Manter Controle Financeiro" as UC_Fin
+  usecase "Consultar Previsão do Tempo" as UC_Clima
+}
+
+Viajante --> UC_Rot
+Viajante --> UC_Hosp
+Viajante --> UC_Res
+Viajante --> UC_Tur
+Viajante --> UC_Fin
+
+Guia --> UC_Rot
+Guia --> UC_Tur
+
+Administrador --> UC_Rot
+Administrador --> UC_Hosp
+Administrador --> UC_Res
+Administrador --> UC_Tur
+Administrador --> UC_Fin
+Administrador --> UC_Clima
+
+UC_Tur --> api_trip
+UC_Clima --> api_weather
+
+UC_Res ..> UC_Fin : <<include>>
+UC_Rot <.. UC_Tur : <<extend>>
+UC_Rot <.. UC_Clima : <<extend>>
+@enduml
